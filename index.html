@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>dsystemguy — Software &amp; AI Automation Engineer</title>
+<meta name="description" content="dsystemguy — software developer &amp; AI automation engineer. Web apps, cloud systems, and AI that actually ships." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --font-display:'Playfair Display', 'Georgia', serif;
+    --font-body:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono:'JetBrains Mono', 'SFMono-Regular', monospace;
+
+    --radius-s: 6px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --ease: cubic-bezier(.16,.84,.32,1);
+    --maxw: 1180px;
+  }
+
+  html[data-theme="light"]{
+    --bg: #EEEAE0;
+    --bg-alt: #E4DFD1;
+    --surface: #FFFFFE;
+    --surface-2: #F7F4EC;
+    --ink: #15181D;
+    --ink-soft: #5B5F6A;
+    --ink-faint: #8A8D95;
+    --gold: #A9791C;
+    --gold-bright: #C9A227;
+    --signal: #2452C7;
+    --whatsapp: #1FAE55;
+    --border: rgba(21,24,29,0.12);
+    --border-soft: rgba(21,24,29,0.07);
+    --shadow: 0 1px 2px rgba(21,24,29,.04), 0 12px 32px -12px rgba(21,24,29,.16);
+    --overlay: rgba(238,234,224,.82);
+    --wheel-bg: #17191d;
+  }
+  html[data-theme="dark"]{
+    --bg: #0A0D12;
+    --bg-alt: #0F131A;
+    --surface: #151A22;
+    --surface-2: #10141B;
+    --ink: #F3F0E8;
+    --ink-soft: #A2A7B3;
+    --ink-faint: #676C78;
+    --gold: #E7C158;
+    --gold-bright: #F2CE6C;
+    --signal: #7FA4FF;
+    --whatsapp: #34E27F;
+    --border: rgba(243,240,232,0.11);
+    --border-soft: rgba(243,240,232,0.06);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 20px 48px -16px rgba(0,0,0,.55);
+    --overlay: rgba(10,13,18,.82);
+    --wheel-bg: #05060a;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    transition:background .5s var(--ease), color .5s var(--ease);
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--gold-bright); color:#15181D; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; font-weight:600; letter-spacing:-.01em;}
+  p{margin:0; line-height:1.6;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:13px 24px; border-radius:100px;
+    font-size:14.5px; font-weight:600; border:1px solid transparent; transition:all .3s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--ink); color:var(--bg); }
+  html[data-theme="dark"] .btn-primary{ background:var(--gold-bright); color:#12100a; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+  .btn-ghost{ border-color:var(--border); color:var(--ink); background:transparent; }
+  .btn-ghost:hover{ border-color:var(--ink); }
+  .btn-wa{ background:var(--whatsapp); color:#04220f; }
+  .btn-wa:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -8px rgba(31,174,85,.55); }
+  .btn-sm{ padding:9px 16px; font-size:13px; }
+  .btn svg{width:16px; height:16px;}
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky; top:0; z-index:100;
+    backdrop-filter:blur(14px) saturate(140%);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:var(--maxw); margin:0 auto;}
+  .logo{ font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px;}
+  .logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold-bright); box-shadow:0 0 0 4px color-mix(in srgb, var(--gold-bright) 25%, transparent);}
+  .nav-links{ display:flex; gap:30px; font-size:14px; font-weight:500; color:var(--ink-soft);}
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-right{ display:flex; align-items:center; gap:18px; }
+
+  /* theme toggle - blinking pill */
+  .theme-toggle{
+    position:relative; width:60px; height:32px; border-radius:100px;
+    border:1px solid var(--border); background:var(--surface-2); padding:3px;
+    display:flex; align-items:center; animation:pulseAttract 2.4s ease-in-out infinite;
+  }
+  .theme-toggle .knob{
+    width:24px; height:24px; border-radius:50%; background:linear-gradient(150deg,var(--gold-bright),var(--gold));
+    display:flex; align-items:center; justify-content:center; font-size:12px;
+    transform:translateX(0); transition:transform .4s var(--ease);
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  html[data-theme="dark"] .theme-toggle .knob{ transform:translateX(28px); background:linear-gradient(150deg,#3a3f4a,#171a20); }
+  @keyframes pulseAttract{
+    0%,100%{ box-shadow:0 0 0 0 color-mix(in srgb, var(--gold-bright) 45%, transparent); }
+    50%{ box-shadow:0 0 0 7px color-mix(in srgb, var(--gold-bright) 0%, transparent); }
+  }
+  .burger{ display:none; }
+
+  /* toast */
+  #toast{
+    position:fixed; left:50%; bottom:30px; transform:translate(-50%, 20px);
+    background:var(--ink); color:var(--bg); font-family:var(--font-body); font-weight:600; font-size:14.5px;
+    padding:14px 22px; border-radius:100px; box-shadow:var(--shadow); z-index:999;
+    opacity:0; pointer-events:none; transition:all .45s var(--ease);
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ============ HERO ============ */
+  .hero{ padding:110px 0 90px; }
+  .hero-grid{ display:grid; grid-template-columns: 1.15fr .85fr; gap:60px; align-items:center; }
+
+  /* profile photo — layered frame */
+  .avatar-frame{ margin-bottom:28px; }
+  .avatar-outer{
+    width:118px; height:118px; border-radius:50%; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .avatar-outer::before{
+    content:""; position:absolute; inset:-9px; border-radius:50%;
+    border:1px dashed color-mix(in srgb, var(--gold) 55%, transparent);
+    animation:spinSlow 40s linear infinite;
+  }
+  .avatar-ring{
+    width:100%; height:100%; border-radius:50%; padding:4px;
+    background:conic-gradient(from 200deg, var(--gold-bright), var(--signal), var(--gold-bright));
+    box-shadow:var(--shadow);
+  }
+  .avatar-inner{
+    width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative;
+    background:var(--surface-2); border:3px solid var(--bg);
+  }
+  .avatar-inner img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .avatar-fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:32px; color:var(--gold);
+    background:var(--surface-2);
+  }
+  .avatar-badge{
+    position:absolute; bottom:-2px; right:-2px; width:30px; height:30px; border-radius:50%;
+    background:var(--ink); color:var(--bg); display:flex; align-items:center; justify-content:center;
+    border:3px solid var(--bg); font-size:14px;
+  }
+  html[data-theme="dark"] .avatar-badge{ background:var(--gold-bright); color:#12100a; }
+  @keyframes spinSlow{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+
+  .hero-kicker{ font-family:var(--font-mono); font-size:13px; color:var(--ink-soft); margin-bottom:22px; display:flex; align-items:center; gap:10px; }
+  .hero-kicker .blink{ width:8px; height:8px; border-radius:50%; background:#2fbf6a; animation:blink 1.6s infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  h1.hero-title{
+    font-size:clamp(40px, 5.4vw, 72px); line-height:1.02; letter-spacing:-.02em;
+  }
+  h1.hero-title em{ font-style:italic; color:var(--gold); font-weight:500; }
+  .hero-sub{ margin-top:26px; font-size:18px; color:var(--ink-soft); max-width:520px; line-height:1.65; }
+  .hero-cta{ display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; }
+  .hero-stats{ display:flex; gap:36px; margin-top:56px; padding-top:32px; border-top:1px solid var(--border); }
+  .hstat b{ display:block; font-family:var(--font-display); font-size:28px; font-weight:700; }
+  .hstat span{ font-size:12.5px; color:var(--ink-faint); font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.05em; }
+
+  .hero-visual{
+    position:relative; aspect-ratio: 1/1.05; border-radius:var(--radius-l);
+    background:linear-gradient(155deg, var(--surface), var(--surface-2));
+    border:1px solid var(--border); overflow:hidden; box-shadow:var(--shadow);
+  }
+  .console{ position:absolute; inset:0; padding:26px; font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); }
+  .console .dots{ display:flex; gap:6px; margin-bottom:18px;}
+  .console .dots span{ width:9px; height:9px; border-radius:50%; background:var(--border); }
+  .console-line{ opacity:0; animation:typeIn .5s var(--ease) forwards; margin-bottom:9px;}
+  .console-line b{ color:var(--gold); font-weight:600;}
+  .console-line .ok{ color:#2fbf6a; }
+  @keyframes typeIn{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+  .cursor{ display:inline-block; width:7px; height:14px; background:var(--gold-bright); vertical-align:middle; animation:blink 1s infinite; }
+
+  /* ============ SECTION HEAD ============ */
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(30px,3.6vw,44px); letter-spacing:-.015em; }
+  .section-head p{ margin-top:16px; font-size:16.5px; color:var(--ink-soft); }
+  section.pad{ padding:96px 0; }
+  .divider{ height:1px; background:var(--border); max-width:var(--maxw); margin:0 auto; }
+
+  /* ============ PROOF ============ */
+  .proof-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .proof-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+    overflow:hidden; transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .proof-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .proof-thumb{
+    aspect-ratio:16/9; position:relative; background:var(--surface-2); overflow:hidden;
+    border-bottom:1px solid var(--border);
+  }
+  .proof-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .proof-thumb-fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--ink-faint);
+    background:
+      radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 55%),
+      radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--signal) 14%, transparent), transparent 55%);
+    letter-spacing:.02em; text-align:center; padding:0 20px;
+  }
+  .proof-body{ padding:32px; }
+  .proof-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;}
+  .proof-tag{ font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--signal); background:color-mix(in srgb, var(--signal) 12%, transparent); padding:5px 10px; border-radius:100px;}
+  .proof-num{ font-family:var(--font-mono); color:var(--ink-faint); font-size:13px;}
+  .proof-card h3{ font-size:22px; margin-bottom:10px; }
+  .proof-card p{ color:var(--ink-soft); font-size:14.5px; }
+  .stack-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .chip{ font-family:var(--font-mono); font-size:11.5px; padding:5px 10px; border-radius:6px; background:var(--surface-2); border:1px solid var(--border-soft); color:var(--ink-soft); }
+  .proof-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:22px; font-size:13.5px; font-weight:600; color:var(--signal);
+  }
+  .proof-link svg{ width:13px; height:13px; transition:transform .25s var(--ease); }
+  .proof-link:hover svg{ transform:translate(2px,-2px); }
+
+  /* ============ SERVICES ============ */
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .svc-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+    padding:30px 26px; display:flex; flex-direction:column; height:100%;
+    transition:transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+    position:relative; overflow:hidden;
+  }
+  .svc-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg,var(--gold-bright),var(--signal)); transform:scaleX(0); transform-origin:left;
+    transition:transform .4s var(--ease);
+  }
+  .svc-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); border-color:transparent; }
+  .svc-card:hover::before{ transform:scaleX(1); }
+  .svc-icon{ width:46px; height:46px; border-radius:12px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; margin-bottom:20px; color:var(--gold); }
+  .svc-icon svg{ width:22px; height:22px; }
+  .svc-card h3{ font-size:19.5px; margin-bottom:10px; }
+  .svc-card p{ color:var(--ink-soft); font-size:14px; flex-grow:1; }
+  .svc-foot{ margin-top:22px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:18px; border-top:1px dashed var(--border);}
+  .price-tag{ font-family:var(--font-mono); font-weight:600; font-size:14.5px; }
+  .price-tag span{ display:block; font-size:10.5px; color:var(--ink-faint); font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
+
+  /* ============ WHEEL ============ */
+  .wheel-section{
+    background:var(--wheel-bg); border-radius:32px; margin:0 28px; padding:90px 40px;
+    color:#F3F0E8; overflow:hidden; position:relative;
+  }
+  .wheel-section::before{
+    content:""; position:absolute; inset:-40%; background:
+      radial-gradient(circle at 20% 20%, rgba(233,193,88,.14), transparent 55%),
+      radial-gradient(circle at 85% 80%, rgba(127,164,255,.12), transparent 55%);
+    pointer-events:none;
+  }
+  .wheel-grid{ max-width:var(--maxw); margin:0 auto; display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:center; position:relative; }
+  .wheel-copy .eyebrow{ color:#E7C158; }
+  .wheel-copy .eyebrow::before{ background:#E7C158; }
+  .wheel-copy h2{ color:#F3F0E8; font-size:clamp(28px,3.4vw,42px); }
+  .wheel-copy p{ color:#A2A7B3; margin-top:16px; font-size:16px; max-width:420px; }
+  .wheel-note{ margin-top:22px; font-family:var(--font-mono); font-size:12px; color:#676C78; }
+
+  .wheel-stage{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .wheel-pointer{
+    position:absolute; top:-6px; left:50%; transform:translateX(-50%); z-index:5;
+    width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent;
+    border-top:24px solid #E7C158; filter:drop-shadow(0 3px 6px rgba(0,0,0,.4));
+  }
+  .wheel-outer{
+    width:380px; height:380px; border-radius:50%; position:relative;
+    background:conic-gradient(from 0deg,#1c1f26,#0e1015 8%); padding:14px;
+    box-shadow:0 0 0 1px rgba(233,193,88,.25), 0 30px 70px -20px rgba(0,0,0,.6);
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  .wheel-wheel{
+    width:100%; height:100%; border-radius:50%; position:relative; overflow:hidden;
+    transition: transform 5.2s cubic-bezier(.12,.75,.1,1);
+    border:2px solid rgba(233,193,88,.35);
+  }
+  .wheel-wheel svg{ width:100%; height:100%; display:block; }
+  .wheel-center{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:4;
+    width:92px; height:92px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#F2CE6C,#A9791C);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,.4), inset 0 0 0 4px #0e1015;
+    font-family:var(--font-display); font-weight:700; font-size:12px; color:#171208; text-align:center; line-height:1.15;
+    cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  }
+  #spinBtnMain{ touch-action:manipulation; }
+  .spin-cta{ margin-top:26px; text-align:center; }
+  .wheel-result{
+    margin-top:20px; text-align:center; font-family:var(--font-mono); font-size:14px; color:#E7C158; min-height:20px;
+  }
+
+  /* ============ DAD JOKES ============ */
+  .joke-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-l);
+    padding:44px; display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center;
+  }
+  .joke-text{ font-family:var(--font-display); font-size:24px; line-height:1.4; font-style:italic; min-height:70px; display:flex; align-items:center;}
+  .joke-actions{ display:flex; flex-direction:column; gap:10px; align-items:stretch; min-width:210px;}
+  .joke-add{ margin-top:26px; display:flex; gap:10px; }
+  .joke-add input{
+    flex:1; padding:12px 16px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2);
+    color:var(--ink); font-family:var(--font-body); font-size:14px; outline:none;
+  }
+  .joke-add input:focus{ border-color:var(--gold); }
+  .joke-meta{ margin-top:12px; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); }
+
+  /* ============ FOOTER ============ */
+  footer{ padding:80px 0 40px; }
+  .foot-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:50px; padding-bottom:50px; border-bottom:1px solid var(--border);}
+  .foot-brand h3{ font-size:26px; }
+  .foot-brand p{ margin-top:14px; color:var(--ink-soft); font-size:14.5px; max-width:320px; }
+  .foot-col h4{ font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint); margin-bottom:16px; font-weight:600;}
+  .foot-col a{ display:block; font-size:14.5px; color:var(--ink-soft); margin-bottom:12px; }
+  .foot-col a:hover{ color:var(--ink); }
+  .foot-bottom{ display:flex; justify-content:space-between; padding-top:26px; font-size:13px; color:var(--ink-faint); font-family:var(--font-mono); flex-wrap:wrap; gap:10px;}
+
+  /* ============ CHATBOT WIDGET ============ */
+  #chatFab{
+    position:fixed; bottom:26px; right:26px; z-index:200; width:60px; height:60px; border-radius:50%;
+    background:var(--ink); color:var(--bg); display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow); border:none; transition:transform .3s var(--ease);
+  }
+  html[data-theme="dark"] #chatFab{ background:var(--gold-bright); color:#12100a; }
+  #chatFab:hover{ transform:scale(1.07); }
+  #chatFab svg{ width:26px; height:26px; }
+  #chatPanel{
+    position:fixed; bottom:98px; right:26px; z-index:200; width:380px; max-width:calc(100vw - 40px);
+    height:540px; max-height:calc(100vh - 140px); background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-l); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden;
+    transform:translateY(16px) scale(.97); opacity:0; pointer-events:none; transition:all .3s var(--ease);
+  }
+  #chatPanel.open{ transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+  .chat-head{ padding:16px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; background:var(--surface-2); position:relative;}
+  .chat-head-title{ display:flex; align-items:center; gap:10px; padding-right:26px; }
+  .chat-head-title .avatar{ width:32px; height:32px; border-radius:50%; background:linear-gradient(150deg,var(--gold-bright),var(--signal)); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:13px; color:#12100a;}
+  .chat-head-title b{ font-size:14px; display:block; }
+  .chat-head-title small{ font-size:11.5px; color:var(--ink-faint); font-family:var(--font-mono);}
+  .chat-close{
+    position:absolute; top:12px; right:12px; width:26px; height:26px; border-radius:50%;
+    background:var(--surface); border:1px solid var(--border); color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .chat-close:hover{ color:var(--ink); border-color:var(--ink); }
+  .chat-close svg{ width:13px; height:13px; }
+
+  .chat-body{ flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .msg{ max-width:85%; padding:10px 14px; border-radius:14px; font-size:13.6px; line-height:1.5; }
+  .msg.bot{ align-self:flex-start; background:var(--surface-2); border:1px solid var(--border-soft); border-bottom-left-radius:4px;}
+  .msg.user{ align-self:flex-end; background:var(--ink); color:var(--bg); border-bottom-right-radius:4px;}
+  html[data-theme="dark"] .msg.user{ background:var(--gold-bright); color:#12100a; }
+  .msg.typing{ display:flex; gap:4px; padding:14px; }
+  .msg.typing span{ width:6px; height:6px; border-radius:50%; background:var(--ink-faint); animation:tdot 1.2s infinite ease-in-out; }
+  .msg.typing span:nth-child(2){ animation-delay:.15s;} .msg.typing span:nth-child(3){ animation-delay:.3s;}
+  @keyframes tdot{ 0%,60%,100%{ transform:translateY(0); opacity:.4;} 30%{ transform:translateY(-4px); opacity:1;} }
+
+  .chat-suggest{ display:flex; flex-wrap:wrap; gap:6px; padding:0 18px 12px; }
+  .chat-suggest button{ font-size:11.5px; padding:6px 11px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink-soft); }
+  .chat-suggest button:hover{ border-color:var(--gold); color:var(--ink); }
+
+  .chat-input{ display:flex; gap:8px; padding:14px 16px; border-top:1px solid var(--border); }
+  .chat-input input{ flex:1; padding:11px 14px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13.5px; outline:none; font-family:var(--font-body);}
+  .chat-input input:focus{ border-color:var(--gold); }
+  .chat-input button{ width:40px; height:40px; border-radius:50%; background:var(--ink); color:var(--bg); border:none; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  html[data-theme="dark"] .chat-input button{ background:var(--gold-bright); color:#12100a; }
+  .chat-input button svg{ width:16px; height:16px; }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ============ MUSIC WIDGET ============ */
+  #musicFab{
+    position:fixed; bottom:26px; left:26px; z-index:200; width:60px; height:60px; border-radius:50%;
+    background:var(--surface); color:var(--ink); display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow); border:1px solid var(--border); transition:transform .3s var(--ease);
+  }
+  #musicFab:hover{ transform:scale(1.07); }
+  #musicFab svg{ width:24px; height:24px; }
+  #musicFab .vinyl{
+    position:absolute; inset:0; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  #musicFab.playing .vinyl{ animation:spinSlow 3.5s linear infinite; }
+
+  #musicPanel{
+    position:fixed; bottom:98px; left:26px; z-index:200; width:360px; max-width:calc(100vw - 40px);
+    max-height:calc(100vh - 140px); background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-l); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden;
+    transform:translateY(16px) scale(.97); opacity:0; pointer-events:none; transition:all .3s var(--ease);
+  }
+  #musicPanel.open{ transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+  .music-close{
+    position:absolute; top:12px; right:12px; z-index:2; width:26px; height:26px; border-radius:50%;
+    background:var(--surface); border:1px solid var(--border); color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .music-close:hover{ color:var(--ink); border-color:var(--ink); }
+  .music-close svg{ width:13px; height:13px; }
+  .music-head{ padding:16px 18px; border-bottom:1px solid var(--border); background:var(--surface-2); position:relative; }
+  .music-head-title{ display:flex; align-items:center; gap:12px; padding-right:26px; }
+  .music-disc{
+    width:44px; height:44px; border-radius:50%; flex-shrink:0; position:relative;
+    background:radial-gradient(circle at center, #0e1015 0 6px, var(--gold-bright) 7px 9px, #0e1015 10px 22px);
+  }
+  .music-disc.playing{ animation:spinSlow 3.5s linear infinite; }
+  .music-track-title{ font-size:14px; font-weight:700; line-height:1.3; }
+  .music-track-artist{ font-size:12px; color:var(--ink-soft); }
+  .music-courtesy{ font-family:var(--font-mono); font-size:10.5px; color:var(--ink-faint); margin-top:6px; }
+  .music-fulltrack{ font-size:11.5px; color:var(--signal); font-weight:600; margin-top:4px; display:inline-block; }
+  .music-joke{ font-style:italic; font-size:12.5px; color:var(--ink-faint); margin-top:10px; }
+
+  .music-controls{ display:flex; align-items:center; justify-content:center; gap:14px; padding:16px 18px; border-bottom:1px solid var(--border); }
+  .music-controls button{
+    background:var(--surface-2); border:1px solid var(--border); color:var(--ink); border-radius:50%;
+    width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  }
+  .music-controls button svg{ width:16px; height:16px; }
+  .music-controls #musicPlayBtn{ width:50px; height:50px; background:var(--ink); color:var(--bg); border:none; }
+  html[data-theme="dark"] .music-controls #musicPlayBtn{ background:var(--gold-bright); color:#12100a; }
+  .music-controls #musicPlayBtn svg{ width:20px; height:20px; }
+  #musicRepeatBtn{ position:relative; color:var(--ink-faint); }
+  #musicRepeatBtn.active{ color:var(--gold); border-color:var(--gold); }
+  #musicRepeatBtn .repeat-badge{
+    position:absolute; bottom:-3px; right:-3px; width:14px; height:14px; border-radius:50%;
+    background:var(--gold); color:#171208; font-size:9px; font-weight:700; font-family:var(--font-mono);
+    display:none; align-items:center; justify-content:center; line-height:1;
+  }
+  #musicRepeatBtn.mode-one .repeat-badge{ display:flex; }
+  .music-status{ padding:8px 18px; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); text-align:center; }
+
+  .music-list{ flex:1; overflow-y:auto; padding:10px 10px; display:flex; flex-direction:column; gap:4px; max-height:170px; }
+  .music-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:10px;
+    font-size:13px; color:var(--ink-soft); border:1px solid transparent;
+  }
+  .music-item:hover{ background:var(--surface-2); }
+  .music-item.active{ background:var(--surface-2); border-color:var(--gold); color:var(--ink); font-weight:600; }
+  .music-item .mi-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .music-item .mi-len{ font-family:var(--font-mono); font-size:10.5px; color:var(--ink-faint); flex-shrink:0; }
+
+  .music-suggest{ display:flex; gap:8px; padding:14px 16px; border-top:1px solid var(--border); }
+  .music-suggest input{ flex:1; padding:10px 13px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:12.5px; outline:none; font-family:var(--font-body);}
+  .music-suggest input:focus{ border-color:var(--gold); }
+  .music-suggest button{ padding:9px 15px; border-radius:100px; background:var(--ink); color:var(--bg); border:none; font-size:12px; font-weight:600; }
+  html[data-theme="dark"] .music-suggest button{ background:var(--gold-bright); color:#12100a; }
+
+  /* Responsive */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:420px; margin:0 auto; }
+    .proof-grid{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .wheel-grid{ grid-template-columns:1fr; text-align:center; }
+    .wheel-copy p{ margin-left:auto; margin-right:auto; }
+    .foot-grid{ grid-template-columns:1fr; gap:34px; }
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 640px){
+    .services-grid{ grid-template-columns:1fr; }
+    .joke-card{ grid-template-columns:1fr; text-align:center; }
+    .joke-text{ justify-content:center; }
+    .wheel-outer{ width:300px; height:300px; }
+    #chatPanel{ right:14px; left:14px; width:auto; bottom:92px; }
+    #chatFab{ right:16px; bottom:16px; }
+    #musicPanel{ right:14px; left:14px; width:auto; bottom:92px; }
+    #musicFab{ left:16px; bottom:16px; }
+    .hero{ padding:74px 0 60px; }
+    section.pad{ padding:64px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-row">
+    <a href="#top" class="logo"><span class="dot"></span>dsystemguy</a>
+    <nav class="nav-links">
+      <a href="#proof">Proof</a>
+      <a href="#services">Services</a>
+      <a href="#wheel">Get a discount</a>
+      <a href="#jokes">Dad jokes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="knob" id="themeKnob">☀️</span>
+      </button>
+      <a class="btn btn-wa btn-sm" id="navWaBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 14.7 3.6 13.4 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.4-8.4 8.4z"/></svg>
+        Chat
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="avatar-frame reveal">
+        <div class="avatar-outer">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <img id="profileImg" src="eugenepraise_official.jpg" alt="dsystemguy"
+                   onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+              <div class="avatar-fallback" id="avatarFallback" style="display:none;">DG</div>
+            </div>
+          </div>
+          <div class="avatar-badge">✦</div>
+        </div>
+      </div>
+      <div class="hero-kicker"><span class="blink"></span> Available for new projects</div>
+      <h1 class="hero-title">Software, built to<br><em>ship — and hold up.</em></h1>
+      <p class="hero-sub">I'm dsystemguy — a software developer and AI automation engineer. I build web apps, cloud systems, and AI that actually gets used, not just demoed.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">View services</a>
+        <a class="btn btn-wa" id="heroWaBtn" target="_blank" rel="noopener">Message me on WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>5+</b><span>Shipped builds</span></div>
+        <div class="hstat"><b>5</b><span>ML models in prod</span></div>
+        <div class="hstat"><b>6</b><span>Languages supported</span></div>
+        <div class="hstat"><b>100%</b><span>Actually deployed</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="console">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="console-line" style="animation-delay:.1s">$ whoami</div>
+        <div class="console-line" style="animation-delay:.4s"><b>dsystemguy</b> — software dev / AI automation engineer</div>
+        <div class="console-line" style="animation-delay:.8s">$ ./deploy --project vimunch</div>
+        <div class="console-line" style="animation-delay:1.2s">building marketplace... 7 service categories</div>
+        <div class="console-line" style="animation-delay:1.6s"><span class="ok">✓</span> multilingual: en, ig, ha, yo, fr, es</div>
+        <div class="console-line" style="animation-delay:2s">$ ./deploy --project donor-match</div>
+        <div class="console-line" style="animation-delay:2.4s">training pipeline... KNN · RF · LogReg · NB</div>
+        <div class="console-line" style="animation-delay:2.8s"><span class="ok">✓</span> dispatch alerts live via websocket</div>
+        <div class="console-line" style="animation-delay:3.2s">$ status<span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ PROOF ============ -->
+<section class="pad" id="proof">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Proof, not promises</div>
+      <h2>A few things I've actually shipped</h2>
+      <p>No mockups pretending to be products. These are real builds, running with real data pipelines and real users in mind.</p>
+    </div>
+    <div class="proof-grid">
+
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <img src="projects/vimunch.jpg" alt="Vimunch screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="proof-thumb-fallback" style="display:none;">Add a screenshot: projects/vimunch.jpg</div>
+        </div>
+        <div class="proof-body">
+          <div class="proof-top"><span class="proof-tag">Marketplace platform</span><span class="proof-num">01</span></div>
+          <h3>Vimunch</h3>
+          <p>A full-stack Django marketplace built for a technology services company — 7 service categories, Stripe &amp; Paystack payments, Redis caching, Celery background jobs, and bot protection baked in.</p>
+          <div class="stack-row">
+            <span class="chip">Django</span><span class="chip">Redis</span><span class="chip">Celery</span><span class="chip">Stripe</span><span class="chip">Paystack</span><span class="chip">6 languages</span>
+          </div>
+          <a class="proof-link" href="#" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+        </div>
+      </div>
+
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <img src="projects/donor-match.jpg" alt="Donor Match screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="proof-thumb-fallback" style="display:none;">Add a screenshot: projects/donor-match.jpg</div>
+        </div>
+        <div class="proof-body">
+          <div class="proof-top"><span class="proof-tag">AI / ML pipeline</span><span class="proof-num">02</span></div>
+          <h3>Donor Match</h3>
+          <p>A dual-database donation matching platform with a five-model ML pipeline — KNN, Random Forest, Logistic Regression, and Naive Bayes — dispatching real-time alerts over WebSockets.</p>
+          <div class="stack-row">
+            <span class="chip">Django</span><span class="chip">PostgreSQL ×2</span><span class="chip">scikit-learn</span><span class="chip">Celery</span><span class="chip">Django Channels</span>
+          </div>
+          <a class="proof-link" href="#" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+        </div>
+      </div>
+
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <img src="projects/vaulx.jpg" alt="Vaulx screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="proof-thumb-fallback" style="display:none;">Add a screenshot: projects/vaulx.jpg</div>
+        </div>
+        <div class="proof-body">
+          <div class="proof-top"><span class="proof-tag">Cloud &amp; monitoring</span><span class="proof-num">03</span></div>
+          <h3>Vaulx</h3>
+          <p>A Node/Express application deployed on Railway with a full Grafana + Prometheus observability stack, tunneled through ngrok — with isometric architecture diagrams to match.</p>
+          <div class="stack-row">
+            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">PostgreSQL</span><span class="chip">Grafana</span><span class="chip">Prometheus</span><span class="chip">Railway</span>
+          </div>
+          <a class="proof-link" href="#" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+        </div>
+      </div>
+
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <img src="projects/password-manager.jpg" alt="Password Manager screenshot" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="proof-thumb-fallback" style="display:none;">Add a screenshot: projects/password-manager.jpg</div>
+        </div>
+        <div class="proof-body">
+          <div class="proof-top"><span class="proof-tag">Security-first build</span><span class="proof-num">04</span></div>
+          <h3>Password Manager</h3>
+          <p>A competition-ready Django password manager using Fernet encryption with PBKDF2-HMAC-SHA256 key derivation, AJAX-based decryption, and a dark charcoal / safety-orange interface.</p>
+          <div class="stack-row">
+            <span class="chip">Django</span><span class="chip">Fernet</span><span class="chip">PBKDF2-HMAC</span><span class="chip">AJAX</span>
+          </div>
+          <a class="proof-link" href="#" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ SERVICES ============ -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What I build</div>
+      <h2>Services, priced up front</h2>
+      <p>Pick what you need. Every card goes straight to WhatsApp with the details pre-filled — no contact forms, no waiting on email.</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid"><!-- injected by JS --></div>
+  </div>
+</section>
+
+<!-- ============ WHEEL ============ -->
+<section class="pad" id="wheel">
+  <div class="wheel-section">
+    <div class="wheel-grid">
+      <div class="wheel-copy reveal">
+        <div class="eyebrow">Spin for it</div>
+        <h2>Everyone "wins" big. You'll actually get a real discount.</h2>
+        <p>Give it a spin. The wheel loves to tease 50% off and free lifetime everything — but real talk, it always lands on a genuine 10% or 15% off your project.</p>
+        <div class="hero-cta" style="margin-top:26px;">
+          <button class="btn btn-primary" id="spinBtnMain">Spin the wheel</button>
+        </div>
+        <div class="wheel-note">* Yes, it's rigged. In your favor. That's the joke.</div>
+      </div>
+
+      <div class="wheel-stage reveal">
+        <div>
+          <div style="position:relative; display:flex; justify-content:center;">
+            <div class="wheel-pointer"></div>
+            <div class="wheel-outer" id="wheelOuter" role="button" tabindex="0" aria-label="Spin the discount wheel">
+              <div class="wheel-wheel" id="wheelEl">
+                <svg viewBox="0 0 300 300" id="wheelSvg"></svg>
+              </div>
+              <div class="wheel-center">SPIN<br>ME</div>
+            </div>
+          </div>
+          <div class="wheel-result" id="wheelResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="margin-top:70px;"></div>
+
+<!-- ============ DAD JOKES ============ -->
+<section class="pad" id="jokes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Uplift mode</div>
+      <h2>The dad joke corner</h2>
+      <p>Building software is stressful. Here's a terrible joke to fix that. You can even leave one of your own for the next visitor.</p>
+    </div>
+
+    <div class="joke-card reveal">
+      <div class="joke-text" id="jokeText">Click the button — I promise it's bad.</div>
+      <div class="joke-actions">
+        <button class="btn btn-primary" id="jokeBtn">Tell me a dad joke</button>
+        <span class="joke-meta" id="jokeCount"></span>
+      </div>
+    </div>
+
+    <div class="joke-add reveal">
+      <input type="text" id="jokeInput" placeholder="Got a worse one? Add it to the rotation..." maxlength="180" />
+      <button class="btn btn-ghost" id="jokeAddBtn">Add joke</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand reveal">
+        <h3>dsystemguy</h3>
+        <p>Software developer &amp; AI automation engineer. I build the boring, reliable systems behind the products people actually use — then automate the parts nobody wants to do by hand.</p>
+        <div style="margin-top:20px;">
+          <a class="btn btn-wa btn-sm" id="footWaBtn" target="_blank" rel="noopener">Start a conversation →</a>
+        </div>
+      </div>
+      <div class="foot-col reveal">
+        <h4>Explore</h4>
+        <a href="#proof">Proof of work</a>
+        <a href="#services">Services &amp; pricing</a>
+        <a href="#wheel">Spin for a discount</a>
+        <a href="#jokes">Dad jokes</a>
+      </div>
+      <div class="foot-col reveal">
+        <h4>Get in touch</h4>
+        <a href="#" id="footWaLink">WhatsApp</a>
+        <a href="#" onclick="return false;" style="cursor:default;">Ask the chatbot →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> dsystemguy. Built with more coffee than sleep.</span>
+      <span>Playfair Display × Inter × JetBrains Mono</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOAST ============ -->
+<div id="toast"></div>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<button id="musicFab" aria-label="Open music player">
+  <span class="vinyl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+  </span>
+</button>
+
+<div id="musicPanel">
+  <div class="music-head">
+    <button class="music-close" id="musicCloseBtn" aria-label="Close music panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="music-head-title">
+      <div class="music-disc" id="musicDisc"></div>
+      <div>
+        <div class="music-track-title" id="musicTrackTitle">Nothing playing yet</div>
+        <div class="music-track-artist" id="musicTrackArtist">Hit play to start the playlist</div>
+      </div>
+    </div>
+    <div class="music-courtesy" id="musicCourtesy"></div>
+    <a class="music-fulltrack" id="musicFullLink" href="#" target="_blank" rel="noopener" style="display:none;">Listen to the full track ↗</a>
+    <div class="music-joke">Relax well, before I bill you 😂</div>
+  </div>
+
+  <div class="music-controls">
+    <button id="musicPrevBtn" aria-label="Previous track">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+    </button>
+    <button id="musicPlayBtn" aria-label="Play music">
+      <svg id="musicPlayIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+    </button>
+    <button id="musicNextBtn" aria-label="Next track">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+    </button>
+    <button id="musicRepeatBtn" class="active" aria-label="Toggle repeat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+      <span class="repeat-badge">1</span>
+    </button>
+  </div>
+  <div class="music-status" id="musicStatus">Playlist ready — press play</div>
+
+  <div class="music-list" id="musicList"></div>
+
+  <div class="music-suggest">
+    <input type="text" id="musicSuggestInput" placeholder="Suggest a song to add..." maxlength="120" />
+    <button id="musicSuggestBtn">Suggest</button>
+  </div>
+</div>
+
+<!-- ============ CHATBOT ============ -->
+<button id="chatFab" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+</button>
+
+<div id="chatPanel">
+  <div class="chat-head">
+    <button class="chat-close" id="chatCloseBtn" aria-label="Close chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="chat-head-title">
+      <div class="avatar">DG</div>
+      <div>
+        <b>Ask dsystemguy</b>
+        <small id="chatModeLabel">Tap a question below</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-suggest" id="chatSuggest">
+    <button data-q="What services do you offer?">Services?</button>
+    <button data-q="How much does a project cost?">Pricing?</button>
+    <button data-q="What's your tech stack?">Tech stack?</button>
+    <button data-q="How do I hire you?">How do I hire you?</button>
+    <button data-q="Can I see your past projects?">Past projects?</button>
+    <button data-q="Are you available right now?">Availability?</button>
+  </div>
+  <div class="chat-input" id="chatInputRow">
+    <input type="text" id="chatInput" placeholder="Ask about services, pricing, stack..." />
+    <button id="chatSend" aria-label="Send">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — edit these two lines with your real details
+   ============================================================ */
+const CONFIG = {
+  whatsappNumber: "2349114652441", // <-- replace with your real WhatsApp number, digits only, country code first
+  name: "dsystemguy"
+};
+
+/* ============================================================
+   CHAT AI CONFIG — for the developer only, visitors never see this.
+   Leave apiKey empty to keep the chatbot in FAQ-only mode (visitors
+   just tap common questions). Fill it in to unlock free-text smart
+   replies for everyone automatically — no visitor setup, ever.
+   ============================================================ */
+const CHAT_AI = {
+  apiKey: "",                 // <-- put your own key here, e.g. an OpenRouter/Groq/OpenAI key
+  provider: "openrouter",     // "openrouter" | "groq" | "openai" | "custom"
+  endpoint: "",                // only used when provider is "custom"
+  model: ""                    // only used when provider is "custom"
+};
+const PROVIDER_ENDPOINTS = {
+  openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', model: 'meta-llama/llama-3.1-8b-instruct:free' },
+  groq: { url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.1-8b-instant' },
+  openai: { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
+};
+const CHAT_SMART_MODE = !!CHAT_AI.apiKey;
+
+/* ============================================================
+   WHATSAPP LINK BUILDER
+   ============================================================ */
+function waLink(message){
+  const text = encodeURIComponent(message);
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
+}
+function setWaHref(el, message){
+  if(el) el.href = waLink(message);
+}
+setWaHref(document.getElementById('navWaBtn'), `Hi ${CONFIG.name}, I found your site and I'm interested in working together.`);
+setWaHref(document.getElementById('heroWaBtn'), `Hi ${CONFIG.name}, I found your site and I'm interested in working together.`);
+setWaHref(document.getElementById('footWaBtn'), `Hi ${CONFIG.name}, I'd like to talk about a project.`);
+setWaHref(document.getElementById('footWaLink'), `Hi ${CONFIG.name}, I'd like to talk about a project.`);
+
+/* ============================================================
+   THEME TOGGLE + JOKE TOAST
+   ============================================================ */
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const themeKnob = document.getElementById('themeKnob');
+const toast = document.getElementById('toast');
+let toastTimer;
+
+function showToast(msg, duration = 3200){
+  clearTimeout(toastTimer);
+  toast.textContent = msg;
+  toast.classList.add('show');
+  toastTimer = setTimeout(()=> toast.classList.remove('show'), duration);
+}
+
+function applyThemeIcon(theme){
+  themeKnob.textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+applyThemeIcon(root.getAttribute('data-theme'));
+
+themeToggle.addEventListener('click', ()=>{
+  const current = root.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  applyThemeIcon(next);
+  showToast(`How did you feel changing the background? 😂`);
+});
+
+/* ============================================================
+   REVEAL ON SCROLL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold:.14 });
+revealEls.forEach(el=> io.observe(el));
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+const SERVICES = [
+  {
+    name: "Web App Development",
+    price: "From $650",
+    desc: "Full-stack web applications — Django or Node — built with real auth, real databases, and an architecture that won't fall over at 100 users.",
+    icon: `<path d="M4 5h16v14H4z"/><path d="M4 9h16"/><circle cx="6.5" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7" r=".6" fill="currentColor" stroke="none"/>`
+  },
+  {
+    name: "Website Creation",
+    price: "From $300",
+    desc: "Fast, mobile-first marketing and portfolio sites with the same premium-editorial feel as this one — tailored to your brand, not a template.",
+    icon: `<path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/><circle cx="12" cy="12" r="9"/>`
+  },
+  {
+    name: "Cloud Computing Services",
+    price: "From $400",
+    desc: "Deployment, monitoring, and infrastructure — Railway, Docker, Grafana/Prometheus observability, and CI/CD so shipping isn't a fire drill.",
+    icon: `<path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.6A4 4 0 0 0 6.5 19h11z"/>`
+  },
+  {
+    name: "AI Model Building",
+    price: "From $750",
+    desc: "Custom ML pipelines — classification, matching, recommendation — trained on your data and wired into a working product, not a notebook.",
+    icon: `<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>`
+  },
+  {
+    name: "AI Automation Building",
+    price: "From $500",
+    desc: "The repetitive work in your business, handed to an agent — chatbots, workflow automations, and integrations that run while you sleep.",
+    icon: `<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/><circle cx="9" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/>`
+  },
+  {
+    name: "Mobile-Responsive Design",
+    price: "From $250",
+    desc: "Retrofit or rebuild an interface so it feels native on a phone, not just \"technically works\" — proper breakpoints, touch targets, and speed.",
+    icon: `<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>`
+  },
+];
+
+const servicesGrid = document.getElementById('servicesGrid');
+SERVICES.forEach(svc=>{
+  const card = document.createElement('div');
+  card.className = 'svc-card reveal';
+  card.innerHTML = `
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svc.icon}</svg></div>
+    <h3>${svc.name}</h3>
+    <p>${svc.desc}</p>
+    <div class="svc-foot">
+      <div class="price-tag">${svc.price}<span>starting price</span></div>
+      <a class="btn btn-wa btn-sm svc-wa" target="_blank" rel="noopener">Interested</a>
+    </div>
+  `;
+  const waBtn = card.querySelector('.svc-wa');
+  setWaHref(waBtn, `Hi ${CONFIG.name}, I'm interested in "${svc.name}" (${svc.price}). Can we talk?`);
+  servicesGrid.appendChild(card);
+  io.observe(card);
+});
+
+/* ============================================================
+   SPIN WHEEL
+   ============================================================ */
+const WHEEL_SEGMENTS = [
+  { label: "50% OFF", color: "#1c1f26" },
+  { label: "Free Consult", color: "#23262e" },
+  { label: "15% OFF", color: "#A9791C" },
+  { label: "Try Again?", color: "#1c1f26" },
+  { label: "30% OFF", color: "#23262e" },
+  { label: "10% OFF", color: "#A9791C" },
+  { label: "Mystery Box", color: "#1c1f26" },
+  { label: "Free Audit", color: "#23262e" },
+];
+const REAL_INDICES = WHEEL_SEGMENTS.reduce((acc, s, i)=>{ if(s.label.includes('%')) acc.push(i); return acc; }, []);
+// only actually-honoured segments are 10% and 15%
+const HONOURED = WHEEL_SEGMENTS.map((s,i)=> ({...s, i})).filter(s=> s.label === "10% OFF" || s.label === "15% OFF");
+
+function buildWheelSvg(){
+  const svg = document.getElementById('wheelSvg');
+  const n = WHEEL_SEGMENTS.length;
+  const cx = 150, cy = 150, r = 148;
+  const anglePer = 360 / n;
+  let paths = '';
+  WHEEL_SEGMENTS.forEach((seg, i)=>{
+    const startAngle = i * anglePer - 90;
+    const endAngle = startAngle + anglePer;
+    const x1 = cx + r * Math.cos(startAngle * Math.PI/180);
+    const y1 = cy + r * Math.sin(startAngle * Math.PI/180);
+    const x2 = cx + r * Math.cos(endAngle * Math.PI/180);
+    const y2 = cy + r * Math.sin(endAngle * Math.PI/180);
+    paths += `<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 0,1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${seg.color}" stroke="#05060a" stroke-width="1.5"/>`;
+    const midAngle = startAngle + anglePer/2;
+    const tx = cx + (r*0.62) * Math.cos(midAngle * Math.PI/180);
+    const ty = cy + (r*0.62) * Math.sin(midAngle * Math.PI/180);
+    paths += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" fill="#F3F0E8" font-size="13" font-family="JetBrains Mono, monospace" font-weight="600" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midAngle+90} ${tx.toFixed(2)} ${ty.toFixed(2)})">${seg.label}</text>`;
+  });
+  svg.innerHTML = paths;
+  return anglePer;
+}
+const anglePerSeg = buildWheelSvg();
+
+let currentRotation = 0;
+let spinning = false;
+const wheelEl = document.getElementById('wheelEl');
+const wheelResult = document.getElementById('wheelResult');
+
+function spinWheel(){
+  if(spinning) return;
+  spinning = true;
+  wheelResult.textContent = '';
+
+  const winner = HONOURED[Math.floor(Math.random() * HONOURED.length)];
+  const segCenter = winner.i * anglePerSeg + anglePerSeg/2;
+
+  // Desired final resting angle (mod 360) so the winner segment sits under the pointer.
+  const wobble = (Math.random()*6 - 3);
+  const desiredMod = (((-segCenter + wobble) % 360) + 360) % 360;
+  // Where the wheel is actually sitting right now (mod 360) — needed so repeat spins
+  // don't drift off the intended segment.
+  const curMod = ((currentRotation % 360) + 360) % 360;
+  // Shortest forward (clockwise) delta from where we are to where we need to land.
+  const delta = ((desiredMod - curMod) % 360 + 360) % 360;
+
+  const fullSpins = 6 + Math.floor(Math.random()*3); // 6-8 extra full spins, purely visual
+  currentRotation += fullSpins * 360 + delta;
+
+  wheelEl.style.transform = `rotate(${currentRotation}deg)`;
+
+  setTimeout(()=>{
+    spinning = false;
+    wheelResult.textContent = `🎉 You landed on ${winner.label} — use code ${winner.label.replace(' OFF','').replace(' ','')}OFF at checkout.`;
+    showToast(`Nice — you just unlocked ${winner.label}. I'll honor it on WhatsApp. 🎉`, 4200);
+  }, 5300);
+}
+document.getElementById('spinBtnMain').addEventListener('click', spinWheel);
+
+const wheelOuter = document.getElementById('wheelOuter');
+wheelOuter.addEventListener('click', spinWheel);
+wheelOuter.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); spinWheel(); }
+});
+
+/* ============================================================
+   DAD JOKES
+   ============================================================ */
+let DAD_JOKES = [
+  "I'm reading a book about anti-gravity. It's impossible to put down.",
+  "Why do programmers prefer dark mode? Because light attracts bugs.",
+  "I would tell you a UDP joke, but you might not get it.",
+  "There are only 10 types of people in the world: those who understand binary, and those who don't.",
+  "Why do Java developers wear glasses? Because they don't see sharp.",
+  "I told my computer I needed a break, and it said no problem — it froze immediately.",
+  "Why did the AI go to therapy? Too many unresolved dependencies.",
+  "My code doesn't have bugs. It just develops random features.",
+  "I'd tell you a joke about automation, but I already scheduled it for later.",
+  "Why was the JavaScript developer sad? Because they didn't Node how to Express themselves."
+];
+let lastJokeIndex = -1;
+const jokeText = document.getElementById('jokeText');
+const jokeBtn = document.getElementById('jokeBtn');
+const jokeCount = document.getElementById('jokeCount');
+const jokeInput = document.getElementById('jokeInput');
+const jokeAddBtn = document.getElementById('jokeAddBtn');
+
+function updateJokeCount(){
+  jokeCount.textContent = `${DAD_JOKES.length} jokes in rotation`;
+}
+updateJokeCount();
+
+function tellJoke(){
+  let idx = Math.floor(Math.random()*DAD_JOKES.length);
+  if(DAD_JOKES.length > 1){
+    while(idx === lastJokeIndex) idx = Math.floor(Math.random()*DAD_JOKES.length);
+  }
+  lastJokeIndex = idx;
+  jokeText.style.opacity = 0;
+  setTimeout(()=>{
+    jokeText.textContent = DAD_JOKES[idx];
+    jokeText.style.transition = 'opacity .35s ease';
+    jokeText.style.opacity = 1;
+  }, 180);
+}
+jokeBtn.addEventListener('click', tellJoke);
+
+jokeAddBtn.addEventListener('click', ()=>{
+  const val = jokeInput.value.trim();
+  if(!val){ return; }
+  DAD_JOKES.push(val);
+  jokeInput.value = '';
+  updateJokeCount();
+  showToast('Joke added to the rotation. Thanks for the pain. 😄');
+});
+jokeInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') jokeAddBtn.click(); });
+
+/* ============================================================
+   CHATBOT
+   ============================================================ */
+const chatFab = document.getElementById('chatFab');
+const chatPanel = document.getElementById('chatPanel');
+const chatBody = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+const chatInputRow = document.getElementById('chatInputRow');
+const chatModeLabel = document.getElementById('chatModeLabel');
+const chatSuggest = document.getElementById('chatSuggest');
+
+let chatOpen = false;
+chatFab.addEventListener('click', ()=>{
+  chatOpen = !chatOpen;
+  chatPanel.classList.toggle('open', chatOpen);
+});
+document.getElementById('chatCloseBtn').addEventListener('click', ()=>{
+  chatOpen = false;
+  chatPanel.classList.remove('open');
+});
+
+// No API key set by the developer → FAQ-only mode: hide free-text input,
+// visitors just tap one of the common questions below.
+if(!CHAT_SMART_MODE){
+  chatInputRow.style.display = 'none';
+  chatModeLabel.textContent = 'Tap a question below';
+} else {
+  chatModeLabel.textContent = 'Ask me anything';
+}
+
+function addMsg(text, who){
+  const div = document.createElement('div');
+  div.className = `msg ${who}`;
+  div.textContent = text;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+function addTyping(){
+  const div = document.createElement('div');
+  div.className = 'msg bot typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+
+// seed welcome message
+addMsg(CHAT_SMART_MODE
+  ? `Hey — I'm the assistant for ${CONFIG.name}. Ask me anything about services, pricing, the stack, or how to get in touch.`
+  : `Hey — I'm the assistant for ${CONFIG.name}. Tap one of the common questions below and I'll answer right away.`, 'bot');
+
+const GENERIC_ANSWERS = [
+  { keys: ['service','offer','do you build','what can you','build for me'],
+    a: `I build 6 things: web app development, website creation, cloud computing services, AI model building, AI automation building, and mobile-responsive design. Scroll to the Services section — each one has a starting price and a WhatsApp button.` },
+  { keys: ['price','cost','how much','pricing','budget','rate'],
+    a: `Pricing depends on scope, but starting points range from $250 for a mobile-responsive retrofit up to $750+ for a custom AI model. The exact number is quickest to nail down over a quick WhatsApp chat.` },
+  { keys: ['stack','tech','technology','tools','language','framework'],
+    a: `Mainly Django/Python and Node/Express on the backend, PostgreSQL for data, and scikit-learn for ML work — plus Redis, Celery, and a Grafana/Prometheus stack for anything that needs monitoring in production.` },
+  { keys: ['hire','contact','reach','get in touch','talk','work with you','start a project','available'],
+    a: `Easiest way is WhatsApp — every "Interested" button on this page opens a chat pre-filled with what you clicked. Or just hit the WhatsApp button in the nav bar. Currently open to new projects.` },
+  { keys: ['project','portfolio','example','proof','work you','built before','experience'],
+    a: `A few real ones: Vimunch (a multilingual Django marketplace), Donor Match (a 5-model ML matching pipeline), Vaulx (a monitored Node/Express deployment), and a Fernet-encrypted password manager. Check the Proof section above.` },
+  { keys: ['discount','wheel','spin','coupon','promo'],
+    a: `Head to the "Spin for it" section — the wheel teases big numbers but it's rigged to always land on a genuine 10% or 15% off. Spin it, then bring the result to WhatsApp.` },
+  { keys: ['automation','agent','ai automation','chatbot'],
+    a: `AI automation building is one of my core services — think chatbots (like me, actually), workflow automations, and integrations that take repetitive manual work off your plate.` },
+  { keys: ['ai model','machine learning','ml','train'],
+    a: `I build custom ML pipelines — classification, matching, recommendation — trained on your actual data and wired into a real product rather than left in a notebook.` },
+  { keys: ['joke','dad joke','funny'],
+    a: `Say no more — scroll down to the dad joke corner and hit the button. Fair warning: they're bad on purpose.` },
+  { keys: ['who are you','who is dsystemguy','about you','background'],
+    a: `${CONFIG.name} is a software developer and AI automation engineer — builds full-stack web apps, cloud infrastructure, and AI/ML systems end to end, not just prototypes.` },
+];
+
+function genericReply(q){
+  const lower = q.toLowerCase();
+  for(const entry of GENERIC_ANSWERS){
+    if(entry.keys.some(k=> lower.includes(k))) return entry.a;
+  }
+  return `Good question — I don't have a canned answer for that one. Try one of the common questions above, or reach out on WhatsApp and ${CONFIG.name} will answer directly.`;
+}
+
+async function smartReply(q){
+  let url, model;
+  if(CHAT_AI.provider === 'custom'){
+    url = CHAT_AI.endpoint; model = CHAT_AI.model || 'default';
+  } else {
+    const cfg = PROVIDER_ENDPOINTS[CHAT_AI.provider];
+    if(!cfg) return genericReply(q);
+    url = cfg.url; model = cfg.model;
+  }
+  if(!url || !CHAT_AI.apiKey){ return genericReply(q); }
+
+  const systemPrompt = `You are the AI assistant embedded on the personal portfolio website of ${CONFIG.name}, a software developer and AI automation engineer. Their services: web app development, website creation, cloud computing services, AI model building, AI automation building, mobile-responsive design. Past projects: Vimunch (multilingual Django marketplace), Donor Match (5-model ML donation matching pipeline), Vaulx (Node/Express app with Grafana/Prometheus monitoring on Railway), and a Fernet-encrypted Django password manager. Answer visitor questions helpfully and concisely, in a warm, confident, slightly witty tone. Keep answers under 80 words unless asked for detail. Encourage interested visitors to reach out via the WhatsApp buttons on the page.`;
+
+  try{
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${CHAT_AI.apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: q }
+        ],
+        max_tokens: 300
+      })
+    });
+    if(!res.ok) throw new Error(`Request failed (${res.status})`);
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content;
+    return text ? text.trim() : genericReply(q);
+  }catch(err){
+    return genericReply(q);
+  }
+}
+
+async function handleSend(text){
+  if(!text.trim()) return;
+  addMsg(text, 'user');
+  chatInput.value = '';
+  const typingEl = addTyping();
+  const reply = CHAT_SMART_MODE ? await smartReply(text) : genericReply(text);
+  typingEl.remove();
+  addMsg(reply, 'bot');
+}
+
+chatSend.addEventListener('click', ()=> handleSend(chatInput.value));
+chatInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') handleSend(chatInput.value); });
+chatSuggest.querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('click', ()=> handleSend(btn.dataset.q));
+});
+
+/* ============================================================
+   MUSIC PLAYER
+   ============================================================ *
+   To add your own tracks: drop mp4 files next to this page in a
+   "music" folder and add an entry below. "src" is the audio file,
+   "link" (optional) points to the official page for the song —
+   shown to visitors as courtesy/attribution to the original artist. */
+const PLAYLIST = [
+  { title: "God Of Watchman", artist: "Watchman-Choir", src: "music/track-1.mp4", link: "", courtesy: "Courtesy of Ambient Collective" },
+  { title: "Chemtrails",  artist: "Lana Del Rey",     src: "music/track-2.mp4", link: "", courtesy: "Courtesy of Lo-Fi Circuits" },
+  { title: "B4B4",        artist: "Davido",       src: "music/track-3.mp4", link: "", courtesy: "Courtesy of Synth Garage" },
+];
+const SUGGESTED_SONGS = [];
+
+const musicAudio = new Audio();
+musicAudio.preload = 'none';
+let musicIndex = 0;
+let musicIsPlaying = false;
+let musicHasStarted = false;
+let repeatMode = 'all'; // 'off' | 'all' | 'one' — defaults to looping the whole playlist
+
+const musicFab = document.getElementById('musicFab');
+const musicPanel = document.getElementById('musicPanel');
+const musicDisc = document.getElementById('musicDisc');
+const musicTrackTitle = document.getElementById('musicTrackTitle');
+const musicTrackArtist = document.getElementById('musicTrackArtist');
+const musicCourtesy = document.getElementById('musicCourtesy');
+const musicFullLink = document.getElementById('musicFullLink');
+const musicPlayBtn = document.getElementById('musicPlayBtn');
+const musicPlayIcon = document.getElementById('musicPlayIcon');
+const musicPrevBtn = document.getElementById('musicPrevBtn');
+const musicNextBtn = document.getElementById('musicNextBtn');
+const musicRepeatBtn = document.getElementById('musicRepeatBtn');
+const musicStatus = document.getElementById('musicStatus');
+const musicList = document.getElementById('musicList');
+const musicSuggestInput = document.getElementById('musicSuggestInput');
+const musicSuggestBtn = document.getElementById('musicSuggestBtn');
+
+const ICON_PLAY = `<polygon points="6 3 20 12 6 21 6 3"></polygon>`;
+const ICON_PAUSE = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+
+function renderMusicList(){
+  musicList.innerHTML = '';
+  PLAYLIST.forEach((song, i)=>{
+    const row = document.createElement('div');
+    row.className = 'music-item' + (i === musicIndex ? ' active' : '');
+    row.innerHTML = `<span class="mi-name">${song.title} — ${song.artist}</span><span class="mi-len">${i === musicIndex && musicIsPlaying ? '▶' : ''}</span>`;
+    row.addEventListener('click', ()=> loadTrack(i, true));
+    musicList.appendChild(row);
+  });
+}
+
+function loadTrack(i, autoplay){
+  musicIndex = ((i % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+  const song = PLAYLIST[musicIndex];
+  musicTrackTitle.textContent = song.title;
+  musicTrackArtist.textContent = song.artist;
+  musicCourtesy.textContent = song.courtesy || '';
+  if(song.link){ musicFullLink.style.display = 'inline-block'; musicFullLink.href = song.link; }
+  else { musicFullLink.style.display = 'none'; }
+  musicAudio.src = song.src;
+  musicStatus.textContent = `Now playing — ${song.title}`;
+  renderMusicList();
+  if(autoplay) playAudio();
+}
+
+function playAudio(){
+  musicAudio.play().then(()=>{
+    musicIsPlaying = true;
+    musicHasStarted = true;
+    musicPlayIcon.innerHTML = ICON_PAUSE;
+    musicDisc.classList.add('playing');
+    musicFab.classList.add('playing');
+    musicStatus.textContent = `Now playing — ${PLAYLIST[musicIndex].title}`;
+    renderMusicList();
+  }).catch(()=>{
+    musicStatus.textContent = `Add "${PLAYLIST[musicIndex].src}" to your music folder to hear this track.`;
+  });
+}
+function pauseAudio(){
+  musicAudio.pause();
+  musicIsPlaying = false;
+  musicPlayIcon.innerHTML = ICON_PLAY;
+  musicDisc.classList.remove('playing');
+  musicFab.classList.remove('playing');
+  renderMusicList();
+}
+
+musicFab.addEventListener('click', ()=>{
+  musicPanel.classList.toggle('open');
+});
+document.getElementById('musicCloseBtn').addEventListener('click', ()=>{
+  musicPanel.classList.remove('open'); // music keeps playing in the background
+});
+musicPlayBtn.addEventListener('click', ()=>{
+  if(!musicHasStarted){ loadTrack(0, true); return; } // the automatic first song
+  musicIsPlaying ? pauseAudio() : playAudio();
+});
+musicPrevBtn.addEventListener('click', ()=> loadTrack(musicIndex - 1, musicHasStarted));
+musicNextBtn.addEventListener('click', ()=> loadTrack(musicIndex + 1, musicHasStarted));
+musicAudio.addEventListener('ended', ()=>{
+  if(repeatMode === 'one'){
+    musicAudio.currentTime = 0;
+    musicAudio.play();
+    return;
+  }
+  const isLastTrack = musicIndex === PLAYLIST.length - 1;
+  if(repeatMode === 'off' && isLastTrack){
+    pauseAudio();
+    musicStatus.textContent = 'Playlist finished.';
+    return;
+  }
+  loadTrack(musicIndex + 1, true); // wraps back to the first track when repeatMode is "all"
+});
+
+function updateRepeatButton(){
+  musicRepeatBtn.classList.toggle('active', repeatMode !== 'off');
+  musicRepeatBtn.classList.toggle('mode-one', repeatMode === 'one');
+  const label = repeatMode === 'off' ? 'Repeat off — tap to loop the playlist'
+    : repeatMode === 'all' ? 'Repeating the playlist — tap to repeat just this song'
+    : 'Repeating this song — tap to turn repeat off';
+  musicRepeatBtn.setAttribute('aria-label', label);
+}
+musicRepeatBtn.addEventListener('click', ()=>{
+  repeatMode = repeatMode === 'off' ? 'all' : repeatMode === 'all' ? 'one' : 'off';
+  updateRepeatButton();
+  showToast(
+    repeatMode === 'off' ? 'Repeat off' :
+    repeatMode === 'all' ? 'Repeating the whole playlist 🔁' :
+    'Repeating this song on loop 🔂'
+  );
+});
+updateRepeatButton();
+musicAudio.addEventListener('error', ()=>{
+  if(musicHasStarted) musicStatus.textContent = `Track file missing — add "${PLAYLIST[musicIndex].src}" to enable playback.`;
+});
+
+musicSuggestBtn.addEventListener('click', ()=>{
+  const val = musicSuggestInput.value.trim();
+  if(!val) return;
+  SUGGESTED_SONGS.push(val);
+  musicSuggestInput.value = '';
+  showToast(`Got it — "${val}" is on the list to consider adding 🎶`);
+});
+musicSuggestInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') musicSuggestBtn.click(); });
+
+renderMusicList();
+
+/* ============================================================
+   MISC
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
